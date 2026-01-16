@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inovafric - Architecture Booking</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(182, 89, 152, 0.9);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #6d0f56;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        nav {
+            flex-grow: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            color: rgb(85, 2, 57);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: #5e1f4b;
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: rgba(15, 15, 15, 0.938);
+            text-shadow: 2px 2px 8px rgba(231, 12, 176, 0.521);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background-color: #94054c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background-color: #68104a;
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background-color: #f5f3f3;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .about > .about-container > p {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            color: #ad278cc0;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h4 {
+            font-size: 2.5rem;
+            color: #a00686;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .projects h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .projects > .projects-container > p {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-location {
+            color: #c5097d7c;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-category {
+            display: inline-block;
+            background-color: #ac0a91;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background-color: #f5f2f2;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .contact > .contact-container > p {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-box {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box h3 {
+            color: #910885;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .info-box a {
+            color: #520366;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-box a:hover {
+            color: #f7f4f4;
+        }
+
+        .social-links {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-links h3 {
+            color: #6403577e;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-icon {
+            display: inline-block;
+            background-color: #c508ac;
+            color: rgb(121, 9, 93);
+            padding: 0.6rem 1rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .social-icon:hover {
+            background-color: #69096463;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: rgb(255, 255, 255);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0c0c0c;
+            box-shadow: 0 0 5px rgba(255, 107, 107, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #6b086b5e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #460843;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #0a0a0a;
+            color: rgb(245, 241, 241);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #690951b7;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #f8f3f3;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #faf8f8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #69074c94;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: #999;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .footer-social {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid #ff6b6b;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .footer-social:hover {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .about-features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature {
+                width: 100%;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat {
+                width: 100%;
+            }
+
+            .about h2 {
+                font-size: 2rem;
+            }
+
+            .about-stats {
+                padding: 2rem;
+            }
+
+            .stat h4 {
+                font-size: 2rem;
+            }
+
+            .projects h2 {
+                font-size: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card img {
+                height: 200px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                width: 100%;
+            }
+
+            .contact-form {
+                width: 100%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-section {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-brand">
+            <img src="/images/logo.jpeg" alt="Inovafric Logo" class="header-logo">
+            <a href="/" class="logo">InovAfric Architecture</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#consulting">Consulting</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="/videos/architecture-background.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="hero-content">
+            <h1>Redefining African Architecture</h1>
+            <p>Book your consultation with our expert architects today!</p>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <h2>About InovAfric</h2>
+            <p>Inovafric is a leading architecture firm dedicated to transforming the African landscape through innovative design and sustainable solutions. We specialize in creating spaces that blend modern aesthetics with cultural heritage.</p>
+            
+            <div class="about-features">
+                <div class="feature">
+                    <h3>Our Mission</h3>
+                    <p>To design and deliver world-class architectural solutions that enhance communities and promote sustainable development across Africa.</p>
+                </div>
+                <div class="feature">
+                    <h3>Our Vision</h3>
+                    <p>To be the most trusted and innovative architecture firm in Africa, recognized for excellence, creativity, and environmental responsibility.</p>
+                </div>
+                <div class="feature">
+                    <h3>Our Values</h3>
+                    <p>Innovation, integrity, sustainability, and client satisfaction drive everything we do. We believe in creating lasting impact through thoughtful design.</p>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat">
+                    <h4>50+</h4>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat">
+                    <h4>15+</h4>
+                    <p>Expert Architects</p>
+                </div>
+                <div class="stat">
+                    <h4>10+</h4>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat">
+                    <h4>100%</h4>
+                    <p>Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="projects-container">
+            <h2>Our Latest Projects</h2>
+            <p>Explore our portfolio of innovative architectural designs and completed projects</p>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="/images/project1.jpg" alt="Modern Office Complex">
+                    <div class="project-info">
+                        <h3>Modern Office Complex</h3>
+                        <p class="project-location">Lagos, Nigeria</p>
+                        <p class="project-description">A state-of-the-art 10-story office building featuring sustainable design and modern amenities.</p>
+                        <span class="project-category">Commercial</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="/images/project2.jpg" alt="Residential Community">
+                    <div class="project-info">
+                        <h3>Residential Community</h3>
+                        <p class="project-location">Accra, Ghana</p>
+                        <p class="project-description">A mixed-use residential development with 200 units designed for sustainable living.</p>
+                        <span class="project-category">Residential</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="/images/project3.webp" alt="Cultural Center">
+                    <div class="project-info">
+                        <h3>Cultural Center</h3>
+                        <p class="project-location">Nairobi, Kenya</p>
+                        <p class="project-description">A vibrant cultural hub featuring exhibition spaces, theaters, and community facilities.</p>
+                        <span class="project-category">Cultural</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="/images/project4.jpg" alt="Healthcare Facility">
+                    <div class="project-info">
+                        <h3>Healthcare Facility</h3>
+                        <p class="project-location">Johannesburg, South Africa</p>
+                        <p class="project-description">Modern hospital design with advanced medical facilities and patient-centered spaces.</p>
+                        <span class="project-category">Healthcare</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="/images/project5.jpg" alt="Education Hub">
+                    <div class="project-info">
+                        <h3>Education Hub</h3>
+                        <p class="project-location">Kampala, Uganda</p>
+                        <p class="project-description">University campus with cutting-edge learning facilities and sustainable infrastructure.</p>
+                        <span class="project-category">Education</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="/images/project6.jpg" alt="Retail Development">
+                    <div class="project-info">
+                        <h3>Retail Development</h3>
+                        <p class="project-location">Dakar, Senegal</p>
+                        <p class="project-description">Premium shopping mall with restaurants, entertainment, and modern retail spaces.</p>
+                        <span class="project-category">Commercial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2>Get In Touch</h2>
+            <p>Have a project in mind? We'd love to hear from you. Contact us today!</p>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-box">
+                        <h3>📍 Address</h3>
+                        <p>123 Architecture Street<br>Kempton Park, South Africa 0847</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>📞 Phone</h3>
+                        <p><a href="tel:+271234567890">+27 12 345 6789</a></p>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:info@inovafric.com">info@inovafric.com</a></p>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>🕐 Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                    </div>
+
+                    <div class="social-links">
+                        <h3>Follow Us</h3>
+                        <a href="#" class="social-icon">Facebook</a>
+                        <a href="#" class="social-icon">Twitter</a>
+                        <a href="#" class="social-icon">Instagram</a>
+                        <a href="#" class="social-icon">LinkedIn</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <option value="residential">Residential Design</option>
+                            <option value="commercial">Commercial Design</option>
+                            <option value="consulting">Architecture Consulting</option>
+                            <option value="renovation">Renovation & Restoration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About Inovafric</h4>
+                <p>Inovafric is a leading architecture firm transforming African landscapes through innovative design and sustainable solutions.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#projects">Our Projects</a></li>
+                    <li><a href="#consulting">Consulting</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Residential Design</a></li>
+                    <li><a href="#">Commercial Design</a></li>
+                    <li><a href="#">Architecture Consulting</a></li>
+                    <li><a href="#">Renovation & Restoration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><strong>Phone:</strong> <a href="tel:+2341234567890">+27 123 456 789</a></p>
+                <p><strong>Email:</strong> <a href="mailto:info@inovafric.com">info@inovafric.com</a></p>
+                <p><strong>Address:</strong> 123 Architecture Street, Kempton Park, South Africa</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Inovafric. All rights reserved.</p>
+        
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
