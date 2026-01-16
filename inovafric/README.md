@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+# Inovafric-website
+=======
 # Inovafric Project
 
 ## Overview
@@ -78,3 +81,4 @@ Contributions are welcome! Please open an issue or submit a pull request for any
 
 ## License
 This project is licensed under the MIT License.
+>>>>>>> 2c0f72a (Initial commit)
